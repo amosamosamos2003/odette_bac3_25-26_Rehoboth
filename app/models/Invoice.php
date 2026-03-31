@@ -130,7 +130,7 @@ class Invoice {
     }
     
     /**
-     * Obtenir toutes les factures
+     * Obtenir toutes les factures avec filtres sécurisés
      */
     public function getAll($limit = 50, $offset = 0, $filters = []) {
         $query = "SELECT inv.id, inv.invoice_number, inv.invoice_date, inv.status, 
@@ -140,22 +140,46 @@ class Invoice {
                  LEFT JOIN patients p ON inv.patient_id = p.id
                  WHERE 1=1";
         
+        $params = [];
+        $types = "";
+        
+        // Valider et ajouter le filtre de statut
         if (isset($filters['status']) && !empty($filters['status'])) {
-            $query .= " AND inv.status = '" . $this->conn->real_escape_string($filters['status']) . "'";
+            $valid_statuses = ['Brouillon', 'Émise', 'Payée', 'Partiellement payée', 'Annulée'];
+            if (in_array($filters['status'], $valid_statuses)) {
+                $query .= " AND inv.status = ?";
+                $params[] = $filters['status'];
+                $types .= "s";
+            }
         }
         
+        // Ajouter le filtre de date de début
         if (isset($filters['date_from']) && !empty($filters['date_from'])) {
-            $query .= " AND inv.invoice_date >= '" . $this->conn->real_escape_string($filters['date_from']) . "'";
+            $query .= " AND inv.invoice_date >= ?";
+            $params[] = $filters['date_from'];
+            $types .= "s";
         }
         
+        // Ajouter le filtre de date de fin
         if (isset($filters['date_to']) && !empty($filters['date_to'])) {
-            $query .= " AND inv.invoice_date <= '" . $this->conn->real_escape_string($filters['date_to']) . "'";
+            $query .= " AND inv.invoice_date <= ?";
+            $params[] = $filters['date_to'];
+            $types .= "s";
         }
         
         $query .= " ORDER BY inv.invoice_date DESC LIMIT ? OFFSET ?";
+        $params[] = $limit;
+        $params[] = $offset;
+        $types .= "ii";
         
         $stmt = $this->conn->prepare($query);
-        $stmt->bind_param("ii", $limit, $offset);
+        
+        if (!$stmt) {
+            return [];
+        }
+        
+        // Utiliser call_user_func_array pour bind_param avec un nombre variable de paramètres
+        $stmt->bind_param($types, ...$params);
         $stmt->execute();
         
         return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -165,6 +189,12 @@ class Invoice {
      * Mettre à jour le statut de la facture
      */
     public function updateStatus($invoice_id, $status) {
+        $valid_statuses = ['Brouillon', 'Émise', 'Payée', 'Partiellement payée', 'Annulée'];
+        
+        if (!in_array($status, $valid_statuses)) {
+            return false;
+        }
+        
         $query = "UPDATE " . $this->table . " SET status = ? WHERE id = ?";
         $stmt = $this->conn->prepare($query);
         $stmt->bind_param("si", $status, $invoice_id);

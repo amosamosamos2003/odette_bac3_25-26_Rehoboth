@@ -1,76 +1,11 @@
-# Configuration WAMP pour l'application REHOBOTH
-
-## Fichier .htaccess pour les URL réécrites
-
-Créer un fichier `.htaccess` à la racine du projet pour activer les URL propres.
-
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /rehoboth_facturation/
-    
-    # Éviter les boucles infinies
+
+    # Éviter les fichiers et dossiers existants
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    
-    # Rediriger vers index.php
-    RewriteRule ^(.*)$ index.php?/$1 [QSA,L]
+
+    # Redirection vers index.php - PT flag pour préserver le chemin
+    RewriteRule ^(.*)$ index.php [QSA,L,PT]
 </IfModule>
-
-## Activation de mod_rewrite dans Apache
-
-1. Ouvrir le fichier `httpd.conf` (généralement dans `c:\wamp64\bin\apache\apache2.4.x\conf\`)
-
-2. Chercher la ligne :
-   `#LoadModule rewrite_module modules/mod_rewrite.so`
-
-3. Enlever le `#` pour activer le module :
-   `LoadModule rewrite_module modules/mod_rewrite.so`
-
-4. Redémarrer Apache depuis WAMP Control Panel
-
-## Configuration WAMP
-
-### 1. Démarrer WAMP
-- Double-cliquer sur `wampmanager.exe`
-- Attendre que l'icône devienne verte
-
-### 2. Accéder à l'application
-- Browser : `http://localhost/rehoboth_facturation/`
-
-### 3. Accéder à phpMyAdmin
-- `http://localhost/phpmyadmin/`
-- Utilisateur : `root`
-- Mot de passe : (vide par défaut)
-
-## Structure des fichiers attendue
-
-```
-c:\wamp64\
-├── www\
-│   └── rehoboth_facturation\
-│       ├── app\
-│       ├── public\
-│       ├── database\
-│       ├── exports\
-│       ├── index.php
-│       ├── .htaccess
-│       └── README.md
-└── ...
-```
-
-## Vérification du statut PHP
-
-La version de PHP utilisée par WAMP doit être 7.4 ou supérieure.
-
-Pour vérifier : créer un fichier `phpinfo.php` dans `www\rehoboth_facturation\` avec le contenu :
-```php
-<?php phpinfo(); ?>
-```
-
-Puis accéder à : `http://localhost/rehoboth_facturation/phpinfo.php`
-
-## Notes importantes
-
-- Le dossier `exports/invoices/` doit avoir les permissions adéquates pour écrire les fichiers PDF
-- Vérifier que l'extension `mysqli` est activée dans PHP
-- Les sessions PHP doivent être activées

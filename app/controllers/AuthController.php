@@ -19,35 +19,50 @@ class AuthController extends BaseController {
      */
     public function login() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $data = json_decode(file_get_contents("php://input"), true) ?? $_POST;
-            
-            $username = $data['username'] ?? '';
-            $password = $data['password'] ?? '';
-            
-            if (empty($username) || empty($password)) {
-                $this->error('Identifiant ou mot de passe requis');
-            }
-            
-            $user = $this->userModel->authenticate($username, $password);
-            
-            if ($user) {
-                // Démarrer la session
-                if (session_status() === PHP_SESSION_NONE) {
-                    session_start();
+            try {
+                $input = file_get_contents("php://input");
+                $data = json_decode($input, true);
+                
+                // Vérifier les erreurs JSON
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    $this->error('JSON invalide: ' . json_last_error_msg());
                 }
                 
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['username'] = $user['username'];
-                $_SESSION['full_name'] = $user['full_name'];
-                $_SESSION['role'] = $user['role'];
-                $_SESSION['email'] = $user['email'];
+                // Fallback sur $_POST si JSON vide
+                if (empty($data)) {
+                    $data = $_POST;
+                }
                 
-                // Mettre à jour le dernier accès
-                $this->userModel->updateLastLogin($user['id']);
+                $username = $data['username'] ?? '';
+                $password = $data['password'] ?? '';
                 
-                $this->success('Connexion réussie', $user);
-            } else {
-                $this->error('Identifiant ou mot de passe incorrect');
+                if (empty($username) || empty($password)) {
+                    $this->error('Identifiant ou mot de passe requis');
+                }
+                
+                $user = $this->userModel->authenticate($username, $password);
+                
+                if ($user) {
+                    // Démarrer la session
+                    if (session_status() === PHP_SESSION_NONE) {
+                        session_start();
+                    }
+                    
+                    $_SESSION['user_id'] = $user['id'];
+                    $_SESSION['username'] = $user['username'];
+                    $_SESSION['full_name'] = $user['full_name'];
+                    $_SESSION['role'] = $user['role'];
+                    $_SESSION['email'] = $user['email'];
+                    
+                    // Mettre à jour le dernier accès
+                    $this->userModel->updateLastLogin($user['id']);
+                    
+                    $this->success('Connexion réussie', $user);
+                } else {
+                    $this->error('Identifiant ou mot de passe incorrect');
+                }
+            } catch (Exception $e) {
+                $this->error('Erreur serveur: ' . $e->getMessage());
             }
         }
     }

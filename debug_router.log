@@ -1,0 +1,257 @@
+[2026-03-30 13:17:01] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:17:01] REQUEST_METHOD: GET
+[2026-03-30 13:17:01] REQUEST_URI: /rehoboth_facturation/logout
+[2026-03-30 13:17:01] DB Connection: OK
+[2026-03-30 13:17:01] Parsed REQUEST_URI: /rehoboth_facturation/logout
+[2026-03-30 13:17:01] After replace: /logout
+[2026-03-30 13:17:01] REQUEST_METHOD: GET
+[2026-03-30 13:17:01] Route parts: ["logout"]
+[2026-03-30 13:17:01] Controller: logout, Action: index, Param: 
+[2026-03-30 13:17:01] View routing - Controller: logout
+[2026-03-30 13:17:01] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:17:01] REQUEST_METHOD: GET
+[2026-03-30 13:17:01] REQUEST_URI: /rehoboth_facturation/
+[2026-03-30 13:17:01] DB Connection: OK
+[2026-03-30 13:17:01] Parsed REQUEST_URI: /rehoboth_facturation/
+[2026-03-30 13:17:01] After replace: /
+[2026-03-30 13:17:01] REQUEST_METHOD: GET
+[2026-03-30 13:17:01] Route parts: []
+[2026-03-30 13:17:01] Empty route - showing login or dashboard
+[2026-03-30 13:17:01] === FIN REQUÊTE ===
+[2026-03-30 13:17:11] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:17:11] REQUEST_METHOD: POST
+[2026-03-30 13:17:11] REQUEST_URI: /rehoboth_facturation/api/auth/login
+[2026-03-30 13:17:11] DB Connection: OK
+[2026-03-30 13:17:11] Parsed REQUEST_URI: /rehoboth_facturation/api/auth/login
+[2026-03-30 13:17:11] After replace: /api/auth/login
+[2026-03-30 13:17:11] REQUEST_METHOD: POST
+[2026-03-30 13:17:11] Route parts: ["api","auth","login"]
+[2026-03-30 13:17:11] Controller: api, Action: auth, Param: login
+[2026-03-30 13:17:11] API Request - Resource: auth, Operation: login
+[2026-03-30 13:17:11] Loading AuthController
+[2026-03-30 13:17:11] AuthController instantiated
+[2026-03-30 13:17:11] Calling login method
+[2026-03-30 13:17:13] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:17:13] REQUEST_METHOD: GET
+[2026-03-30 13:17:13] REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:17:13] DB Connection: OK
+[2026-03-30 13:17:13] Parsed REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:17:13] After replace: /dashboard
+[2026-03-30 13:17:13] REQUEST_METHOD: GET
+[2026-03-30 13:17:13] Route parts: ["dashboard"]
+[2026-03-30 13:17:13] Controller: dashboard, Action: index, Param: 
+[2026-03-30 13:17:13] View routing - Controller: dashboard
+[2026-03-30 13:17:13] === FIN REQUÊTE ===
+[2026-03-30 13:37:20] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:37:20] REQUEST_METHOD: GET
+[2026-03-30 13:37:20] REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:37:20] DB Connection: OK
+[2026-03-30 13:37:20] Parsed REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:37:20] After replace: /dashboard
+[2026-03-30 13:37:20] REQUEST_METHOD: GET
+[2026-03-30 13:37:20] Route parts: ["dashboard"]
+[2026-03-30 13:37:20] Controller: dashboard, Action: index, Param: 
+[2026-03-30 13:37:20] View routing - Controller: dashboard
+[2026-03-30 13:37:20] === FIN REQUÊTE ===
+[2026-03-30 13:38:11] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:11] REQUEST_METHOD: GET
+[2026-03-30 13:38:11] REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:38:11] DB Connection: OK
+[2026-03-30 13:38:11] Parsed REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:38:11] After replace: /services
+[2026-03-30 13:38:11] REQUEST_METHOD: GET
+[2026-03-30 13:38:11] Route parts: ["services"]
+[2026-03-30 13:38:11] Controller: services, Action: index, Param: 
+[2026-03-30 13:38:11] View routing - Controller: services
+[2026-03-30 13:38:11] Unknown view: services
+[2026-03-30 13:38:11] === FIN REQUÊTE ===
+[2026-03-30 13:38:25] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:25] REQUEST_METHOD: GET
+[2026-03-30 13:38:25] REQUEST_URI: /rehoboth_facturation/reports
+[2026-03-30 13:38:25] DB Connection: OK
+[2026-03-30 13:38:25] Parsed REQUEST_URI: /rehoboth_facturation/reports
+[2026-03-30 13:38:25] After replace: /reports
+[2026-03-30 13:38:25] REQUEST_METHOD: GET
+[2026-03-30 13:38:25] Route parts: ["reports"]
+[2026-03-30 13:38:25] Controller: reports, Action: index, Param: 
+[2026-03-30 13:38:25] View routing - Controller: reports
+[2026-03-30 13:38:25] Unknown view: reports
+[2026-03-30 13:38:25] === FIN REQUÊTE ===
+[2026-03-30 13:38:33] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:33] REQUEST_METHOD: GET
+[2026-03-30 13:38:33] REQUEST_URI: /rehoboth_facturation/patients
+[2026-03-30 13:38:33] DB Connection: OK
+[2026-03-30 13:38:33] Parsed REQUEST_URI: /rehoboth_facturation/patients
+[2026-03-30 13:38:33] After replace: /patients
+[2026-03-30 13:38:33] REQUEST_METHOD: GET
+[2026-03-30 13:38:33] Route parts: ["patients"]
+[2026-03-30 13:38:33] Controller: patients, Action: index, Param: 
+[2026-03-30 13:38:33] View routing - Controller: patients
+[2026-03-30 13:38:33] === FIN REQUÊTE ===
+[2026-03-30 13:38:34] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:34] REQUEST_METHOD: GET
+[2026-03-30 13:38:34] REQUEST_URI: /rehoboth_facturation/api/patients/list
+[2026-03-30 13:38:34] DB Connection: OK
+[2026-03-30 13:38:34] Parsed REQUEST_URI: /rehoboth_facturation/api/patients/list
+[2026-03-30 13:38:34] After replace: /api/patients/list
+[2026-03-30 13:38:34] REQUEST_METHOD: GET
+[2026-03-30 13:38:34] Route parts: ["api","patients","list"]
+[2026-03-30 13:38:34] Controller: api, Action: patients, Param: list
+[2026-03-30 13:38:34] API Request - Resource: patients, Operation: list
+[2026-03-30 13:38:34] Loading PatientController
+[2026-03-30 13:38:38] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:38] REQUEST_METHOD: GET
+[2026-03-30 13:38:38] REQUEST_URI: /rehoboth_facturation/users
+[2026-03-30 13:38:38] DB Connection: OK
+[2026-03-30 13:38:38] Parsed REQUEST_URI: /rehoboth_facturation/users
+[2026-03-30 13:38:38] After replace: /users
+[2026-03-30 13:38:38] REQUEST_METHOD: GET
+[2026-03-30 13:38:38] Route parts: ["users"]
+[2026-03-30 13:38:38] Controller: users, Action: index, Param: 
+[2026-03-30 13:38:38] View routing - Controller: users
+[2026-03-30 13:38:38] Unknown view: users
+[2026-03-30 13:38:38] === FIN REQUÊTE ===
+[2026-03-30 13:38:41] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:38:41] REQUEST_METHOD: GET
+[2026-03-30 13:38:41] REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:38:41] DB Connection: OK
+[2026-03-30 13:38:41] Parsed REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:38:41] After replace: /services
+[2026-03-30 13:38:41] REQUEST_METHOD: GET
+[2026-03-30 13:38:41] Route parts: ["services"]
+[2026-03-30 13:38:41] Controller: services, Action: index, Param: 
+[2026-03-30 13:38:41] View routing - Controller: services
+[2026-03-30 13:38:41] Unknown view: services
+[2026-03-30 13:38:41] === FIN REQUÊTE ===
+[2026-03-30 13:40:19] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:40:19] REQUEST_METHOD: GET
+[2026-03-30 13:40:19] REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:40:19] DB Connection: OK
+[2026-03-30 13:40:19] Parsed REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:40:19] After replace: /dashboard
+[2026-03-30 13:40:19] REQUEST_METHOD: GET
+[2026-03-30 13:40:19] Route parts: ["dashboard"]
+[2026-03-30 13:40:19] Controller: dashboard, Action: index, Param: 
+[2026-03-30 13:40:19] View routing - Controller: dashboard
+[2026-03-30 13:40:19] === FIN REQUÊTE ===
+[2026-03-30 13:40:23] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:40:23] REQUEST_METHOD: GET
+[2026-03-30 13:40:23] REQUEST_URI: /rehoboth_facturation/patients
+[2026-03-30 13:40:23] DB Connection: OK
+[2026-03-30 13:40:23] Parsed REQUEST_URI: /rehoboth_facturation/patients
+[2026-03-30 13:40:23] After replace: /patients
+[2026-03-30 13:40:23] REQUEST_METHOD: GET
+[2026-03-30 13:40:23] Route parts: ["patients"]
+[2026-03-30 13:40:23] Controller: patients, Action: index, Param: 
+[2026-03-30 13:40:23] View routing - Controller: patients
+[2026-03-30 13:40:23] === FIN REQUÊTE ===
+[2026-03-30 13:40:23] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:40:23] REQUEST_METHOD: GET
+[2026-03-30 13:40:23] REQUEST_URI: /rehoboth_facturation/api/patients/list
+[2026-03-30 13:40:23] DB Connection: OK
+[2026-03-30 13:40:23] Parsed REQUEST_URI: /rehoboth_facturation/api/patients/list
+[2026-03-30 13:40:23] After replace: /api/patients/list
+[2026-03-30 13:40:23] REQUEST_METHOD: GET
+[2026-03-30 13:40:23] Route parts: ["api","patients","list"]
+[2026-03-30 13:40:23] Controller: api, Action: patients, Param: list
+[2026-03-30 13:40:23] API Request - Resource: patients, Operation: list
+[2026-03-30 13:40:23] Loading PatientController
+[2026-03-30 13:40:30] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:40:30] REQUEST_METHOD: GET
+[2026-03-30 13:40:30] REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:40:30] DB Connection: OK
+[2026-03-30 13:40:30] Parsed REQUEST_URI: /rehoboth_facturation/services
+[2026-03-30 13:40:30] After replace: /services
+[2026-03-30 13:40:30] REQUEST_METHOD: GET
+[2026-03-30 13:40:30] Route parts: ["services"]
+[2026-03-30 13:40:30] Controller: services, Action: index, Param: 
+[2026-03-30 13:40:30] View routing - Controller: services
+[2026-03-30 13:40:30] === FIN REQUÊTE ===
+[2026-03-30 13:40:56] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:40:56] REQUEST_METHOD: GET
+[2026-03-30 13:40:56] REQUEST_URI: /rehoboth_facturation/users
+[2026-03-30 13:40:56] DB Connection: OK
+[2026-03-30 13:40:56] Parsed REQUEST_URI: /rehoboth_facturation/users
+[2026-03-30 13:40:56] After replace: /users
+[2026-03-30 13:40:56] REQUEST_METHOD: GET
+[2026-03-30 13:40:56] Route parts: ["users"]
+[2026-03-30 13:40:56] Controller: users, Action: index, Param: 
+[2026-03-30 13:40:56] View routing - Controller: users
+[2026-03-30 13:40:56] === FIN REQUÊTE ===
+[2026-03-30 13:43:15] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:15] REQUEST_METHOD: GET
+[2026-03-30 13:43:15] REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:43:15] DB Connection: OK
+[2026-03-30 13:43:15] Parsed REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 13:43:15] After replace: /dashboard
+[2026-03-30 13:43:15] REQUEST_METHOD: GET
+[2026-03-30 13:43:15] Route parts: ["dashboard"]
+[2026-03-30 13:43:15] Controller: dashboard, Action: index, Param: 
+[2026-03-30 13:43:15] View routing - Controller: dashboard
+[2026-03-30 13:43:15] === FIN REQUÊTE ===
+[2026-03-30 13:43:27] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:27] REQUEST_METHOD: GET
+[2026-03-30 13:43:27] REQUEST_URI: /rehoboth_facturation/hospitalizations
+[2026-03-30 13:43:27] DB Connection: OK
+[2026-03-30 13:43:27] Parsed REQUEST_URI: /rehoboth_facturation/hospitalizations
+[2026-03-30 13:43:27] After replace: /hospitalizations
+[2026-03-30 13:43:27] REQUEST_METHOD: GET
+[2026-03-30 13:43:27] Route parts: ["hospitalizations"]
+[2026-03-30 13:43:27] Controller: hospitalizations, Action: index, Param: 
+[2026-03-30 13:43:27] View routing - Controller: hospitalizations
+[2026-03-30 13:43:27] === FIN REQUÊTE ===
+[2026-03-30 13:43:46] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:46] REQUEST_METHOD: GET
+[2026-03-30 13:43:46] REQUEST_URI: /rehoboth_facturation/invoices
+[2026-03-30 13:43:46] DB Connection: OK
+[2026-03-30 13:43:46] Parsed REQUEST_URI: /rehoboth_facturation/invoices
+[2026-03-30 13:43:46] After replace: /invoices
+[2026-03-30 13:43:46] REQUEST_METHOD: GET
+[2026-03-30 13:43:46] Route parts: ["invoices"]
+[2026-03-30 13:43:46] Controller: invoices, Action: index, Param: 
+[2026-03-30 13:43:46] View routing - Controller: invoices
+[2026-03-30 13:43:46] === FIN REQUÊTE ===
+[2026-03-30 13:43:47] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:47] REQUEST_METHOD: GET
+[2026-03-30 13:43:47] REQUEST_URI: /rehoboth_facturation/api/invoices/list
+[2026-03-30 13:43:47] DB Connection: OK
+[2026-03-30 13:43:47] Parsed REQUEST_URI: /rehoboth_facturation/api/invoices/list
+[2026-03-30 13:43:47] After replace: /api/invoices/list
+[2026-03-30 13:43:47] REQUEST_METHOD: GET
+[2026-03-30 13:43:47] Route parts: ["api","invoices","list"]
+[2026-03-30 13:43:47] Controller: api, Action: invoices, Param: list
+[2026-03-30 13:43:47] API Request - Resource: invoices, Operation: list
+[2026-03-30 13:43:47] Loading InvoiceController
+[2026-03-30 13:43:50] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:50] REQUEST_METHOD: GET
+[2026-03-30 13:43:50] REQUEST_URI: /rehoboth_facturation/payments
+[2026-03-30 13:43:50] DB Connection: OK
+[2026-03-30 13:43:50] Parsed REQUEST_URI: /rehoboth_facturation/payments
+[2026-03-30 13:43:50] After replace: /payments
+[2026-03-30 13:43:50] REQUEST_METHOD: GET
+[2026-03-30 13:43:50] Route parts: ["payments"]
+[2026-03-30 13:43:50] Controller: payments, Action: index, Param: 
+[2026-03-30 13:43:50] View routing - Controller: payments
+[2026-03-30 13:43:50] === FIN REQUÊTE ===
+[2026-03-30 13:43:59] === NOUVELLE REQUÊTE ===
+[2026-03-30 13:43:59] REQUEST_METHOD: GET
+[2026-03-30 13:43:59] REQUEST_URI: /rehoboth_facturation/reports
+[2026-03-30 13:43:59] DB Connection: OK
+[2026-03-30 13:43:59] Parsed REQUEST_URI: /rehoboth_facturation/reports
+[2026-03-30 13:43:59] After replace: /reports
+[2026-03-30 13:43:59] REQUEST_METHOD: GET
+[2026-03-30 13:43:59] Route parts: ["reports"]
+[2026-03-30 13:43:59] Controller: reports, Action: index, Param: 
+[2026-03-30 13:43:59] View routing - Controller: reports
+[2026-03-30 13:43:59] === FIN REQUÊTE ===
+[2026-03-30 15:02:07] === NOUVELLE REQUÊTE ===
+[2026-03-30 15:02:07] REQUEST_METHOD: GET
+[2026-03-30 15:02:07] REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 15:02:07] DB Connection: OK
+[2026-03-30 15:02:07] Parsed REQUEST_URI: /rehoboth_facturation/dashboard
+[2026-03-30 15:02:07] After replace: /dashboard
+[2026-03-30 15:02:07] REQUEST_METHOD: GET
+[2026-03-30 15:02:07] Route parts: ["dashboard"]
+[2026-03-30 15:02:07] Controller: dashboard, Action: index, Param: 
+[2026-03-30 15:02:07] View routing - Controller: dashboard
+[2026-03-30 15:02:07] === FIN REQUÊTE ===

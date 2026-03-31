@@ -7,7 +7,18 @@ class BaseController {
     protected $conn;
     
     public function __construct() {
-        include_once APP_PATH . '/app/config/database.php';
+        global $conn, $db_connection_error;
+        
+        if ($conn === null) {
+            http_response_code(503);
+            header('Content-Type: application/json');
+            echo json_encode([
+                'status' => 'error',
+                'message' => $db_connection_error ?? 'Erreur de connexion à la base de données'
+            ]);
+            exit;
+        }
+        
         $this->conn = $conn;
     }
     

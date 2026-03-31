@@ -364,7 +364,7 @@ INSERT INTO services (name, description, is_active) VALUES
 -- INSÉRER UN UTILISATEUR ADMIN PAR DÉFAUT
 -- =====================================================
 INSERT INTO users (username, email, password, full_name, role, department, phone, is_active) VALUES
-('admin', 'admin@rehoboth.cd', SHA2('admin123', 256), 'Administrateur', 'admin', 'Administration', '+243123456789', TRUE);
+('admin', 'admin@rehoboth.cd', '$2y$10$Y2QDbKb.O7JKQW4.f.7XvO/p1c.Pk/jL3t8Kd8L4mUq7xGW9.e7ym', 'Administrateur', 'admin', 'Administration', '+243123456789', TRUE);
 
 -- =====================================================
 -- INSÉRER DES TARIFS PAR DÉFAUT POUR LES SERVICES

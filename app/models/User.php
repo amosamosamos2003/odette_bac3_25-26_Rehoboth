@@ -8,6 +8,9 @@ class User {
     private $table = 'users';
     
     public function __construct($conn) {
+        if ($conn === null) {
+            throw new Exception('Connexion base de données invalide');
+        }
         $this->conn = $conn;
     }
     
@@ -15,10 +18,15 @@ class User {
      * Authentifier un utilisateur
      */
     public function authenticate($username, $password) {
-        $query = "SELECT * FROM " . $this->table . " WHERE username = ? AND is_active = TRUE LIMIT 1";
+        // DEBUG: Enregistrer les tentatives de connexion
+        error_log("[AUTH] Tentative de connexion - Username: $username");
+        
+        // Chercher d'abord l'utilisateur SANS la condition is_active
+        $query = "SELECT * FROM " . $this->table . " WHERE username = ? LIMIT 1";
         $stmt = $this->conn->prepare($query);
         
         if (!$stmt) {
+            error_log("[AUTH] Erreur préparation: " . $this->conn->error);
             return false;
         }
         
@@ -26,16 +34,36 @@ class User {
         $stmt->execute();
         $result = $stmt->get_result();
         
+        error_log("[AUTH] Résultat query - Rows: " . $result->num_rows);
+        
         if ($result->num_rows === 1) {
             $user = $result->fetch_assoc();
             
-            // Vérifier le mot de passe
-            if (hash('sha256', $password) === $user['password'] || 
-                password_verify($password, $user['password'])) {
-                
+            error_log("[AUTH] User trouvé - ID: " . $user['id'] . ", Username: " . $user['username'] . ", Active: " . $user['is_active']);
+            
+            // Vérifier que l'utilisateur est actif
+            if (!$user['is_active']) {
+                error_log("[AUTH] ❌ Utilisateur inactif!");
+                return false;
+            }
+            
+            error_log("[AUTH] Hash en base: " . substr($user['password'], 0, 20) . "...");
+            
+            // Vérifier le mot de passe avec bcrypt
+            if (password_verify($password, $user['password'])) {
+                error_log("[AUTH] ✅ Mot de passe correct!");
                 unset($user['password']);
                 return $user;
+            } else {
+                error_log("[AUTH] ❌ Mot de passe incorrect!");
+                // DEBUG extra: essayer de vérifier avec le mot de passe en clair aussi
+                if ($user['password'] === $password) {
+                    error_log("[AUTH] ⚠️ Mot de passe EN CLAIR correspondrait!");
+                }
+                return false;
             }
+        } else {
+            error_log("[AUTH] ❌ Utilisateur non trouvé! Recherche pour: '$username'");
         }
         
         return false;
@@ -67,6 +95,8 @@ class User {
         
         // Hash le mot de passe
         $hashedPassword = password_hash($data['password'], PASSWORD_BCRYPT);
+        // Par défaut, l'utilisateur est inactif jusqu'à ce qu'il soit activé par un administrateur
+        $active = 0;
         
         $stmt->bind_param(
             "sssssssi",
@@ -79,8 +109,6 @@ class User {
             $data['phone'],
             $active
         );
-        
-        $active = 1;
         
         return $stmt->execute();
     }
